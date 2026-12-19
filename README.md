@@ -1,5 +1,7 @@
 # Homebrew tap for artools
 
+[![Tests](https://github.com/Emperorex/homebrew-artools/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Emperorex/homebrew-artools/actions/workflows/tests.yml)
+
 [Homebrew](https://brew.sh) formulas for the [artools](https://artools.io) command-line tools, on macOS (Apple Silicon and Intel) and Linux (x86_64 and arm64).
 
 | Tool | Replaces | Install |
