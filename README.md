@@ -18,3 +18,7 @@ brew install arfind ardisk argrep
 `brew upgrade` picks up new releases, and `man arfind` (and so on) shows each tool's manual page.
 
 The formulas install the prebuilt binaries from the [artools releases](https://github.com/Emperorex/artools/releases), checked against their SHA-256 checksums. Source code, documentation and issues live in the [artools repository](https://github.com/Emperorex/artools).
+
+## License
+
+[MIT](LICENSE.md), the same as artools.
