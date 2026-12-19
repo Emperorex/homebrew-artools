@@ -35,8 +35,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS arm64 and Linux x86_64: one download of each OS.
-        os: [ macos-latest, ubuntu-latest ]
+        # One runner per release download: macOS arm64 and Intel, Linux
+        # x86_64 and arm64.
+        os: [ macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm ]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Set up Homebrew
