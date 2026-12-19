@@ -35,6 +35,8 @@ class Argrep < Formula
   def install
     # The release asset is the bare binary, named for its platform.
     bin.install Dir["argrep-*"].first => "argrep"
+    # The download isn't executable until Homebrew's cleanup after install.
+    chmod 0755, bin/"argrep"
     # The binary prints its own manual page, from the same definitions as
     # --help, so it always matches the installed version.
     (man1/"argrep.1").write Utils.safe_popen_read(bin/"argrep", "--generate-man")

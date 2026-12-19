@@ -35,6 +35,8 @@ class Arfind < Formula
   def install
     # The release asset is the bare binary, named for its platform.
     bin.install Dir["arfind-*"].first => "arfind"
+    # The download isn't executable until Homebrew's cleanup after install.
+    chmod 0755, bin/"arfind"
     # The binary prints its own manual page, from the same definitions as
     # --help, so it always matches the installed version.
     (man1/"arfind.1").write Utils.safe_popen_read(bin/"arfind", "--generate-man")
