@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# Read-only token; no job here needs to write anything.
+permissions:
+  contents: read
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_ANALYTICS: 1
+
+jobs:
+  lint:
+    name: Style and audit
+    runs-on: ubuntu-latest
+    steps:
+      # Installs Homebrew and checks this repository out as the tap
+      # emperorex/artools, so no separate checkout is needed.
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+
+      - name: brew style
+        run: brew style emperorex/artools
+
+      - name: brew audit
+        run: brew audit --strict --tap emperorex/artools
+
+  test:
+    name: Install and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS arm64 and Linux x86_64: one download of each OS.
+        os: [ macos-latest, ubuntu-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+
+      # Downloads each release binary and checks its sha256, runs the
+      # formula's test, and checks the man page was generated.
+      - name: Install and test every formula
+        run: |
+          cd "$(brew --repository emperorex/artools)"
+          for file in Formula/*.rb; do
+            name="$(basename "$file" .rb)"
+            echo "::group::$name"
+            brew install --formula "emperorex/artools/$name"
+            brew test "emperorex/artools/$name"
+            test -s "$(brew --prefix)/share/man/man1/$name.1"
+            echo "::endgroup::"
+          done
