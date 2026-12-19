@@ -5,7 +5,7 @@ class Argrep < Formula
   license "MIT"
 
   livecheck do
-    url "https://github.com/Emperorex/artools"
+    url :stable
     regex(/^argrep-v?(\d+(?:\.\d+)+)$/i)
     strategy :github_releases
   end

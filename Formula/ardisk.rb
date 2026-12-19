@@ -5,7 +5,7 @@ class Ardisk < Formula
   license "MIT"
 
   livecheck do
-    url "https://github.com/Emperorex/artools"
+    url :stable
     regex(/^ardisk-v?(\d+(?:\.\d+)+)$/i)
     strategy :github_releases
   end
